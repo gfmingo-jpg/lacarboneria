@@ -791,6 +791,27 @@ footer{background:var(--grey);border-top:1px solid rgba(200,135,26,0.25);padding
   ]
 }
 </script>
+<!-- Google tag (gtag.js) - Google Ads -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18093804073"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18093804073');
+
+  // Conversion: clic en cualquier boton de WhatsApp
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]');
+    if (a) gtag('event', 'conversion', {'send_to': 'AW-18093804073/Tou0CK7guuMcEKmU5rND'});
+  }, true);
+
+  // Conversion: envio del formulario de cotizacion (por WhatsApp o correo)
+  document.addEventListener('submit', function (e) {
+    if (e.target && e.target.id === 'form-cotizacion') {
+      gtag('event', 'conversion', {'send_to': 'AW-18093804073/qFtPCLTguuMcEKmU5rND'});
+    }
+  }, true);
+</script>
 </head>
 <body>
 
