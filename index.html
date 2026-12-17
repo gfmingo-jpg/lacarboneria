@@ -811,6 +811,31 @@ footer{background:var(--grey);border-top:1px solid rgba(200,135,26,0.25);padding
       gtag('event', 'conversion', {'send_to': 'AW-18093804073/qFtPCLTguuMcEKmU5rND'});
     }
   }, true);
+
+  // Conversion secundaria: el visitante empieza a usar el cotizador (una vez por visita)
+  var cotizadorIniciado = false;
+  function marcarCotizadorIniciado(e) {
+    if (cotizadorIniciado || !e.target || !e.target.closest) return;
+    if (e.target.closest('#calculadora, #form-cotizacion')) {
+      cotizadorIniciado = true;
+      gtag('event', 'conversion', {'send_to': 'AW-18093804073/Bom7CLHguuMcEKmU5rND'});
+    }
+  }
+  document.addEventListener('input', marcarCotizadorIniciado, true);
+  document.addEventListener('change', marcarCotizadorIniciado, true);
+
+  // Conversion secundaria: el visitante llega a ver el catalogo de productos (una vez por visita)
+  document.addEventListener('DOMContentLoaded', function () {
+    var catalogo = document.getElementById('productos');
+    if (!catalogo || !('IntersectionObserver' in window)) return;
+    var obs = new IntersectionObserver(function (entries) {
+      if (entries.some(function (en) { return en.isIntersecting; })) {
+        obs.disconnect();
+        gtag('event', 'conversion', {'send_to': 'AW-18093804073/34U1CLrguuMcEKmU5rND', 'value': 1.0, 'currency': 'CLP'});
+      }
+    }, {threshold: 0.3});
+    obs.observe(catalogo);
+  });
 </script>
 </head>
 <body>
